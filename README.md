@@ -19,7 +19,7 @@ Any other static server (e.g. `npx serve`, VS Code Live Server) works equally we
 - `index.html` — page markup
 - `styles.css` — all styling (design tokens live at the top of the file)
 - `script.js` — mobile navigation overlay, scroll effects, portfolio video playback, FAQ accordion, form validation/submit
-- `privacy.html`, `terms.html` — Privacy Policy and Terms pages, linked from the footer (items marked [CHECK] still need review)
+- `privacy.html`, `terms.html` — Privacy Policy and Terms pages, linked from the footer
 - `favicon.svg` — browser tab icon
 - `assets/portfolio/ember-house/` — Ember House, a concept demo (not a real restaurant): `hero.mp4`, `desktop.png`, `mobile.png`
 - `assets/portfolio/bobbys/` — Bobby's Hair Salon, a real client project launching soon: `hero.mp4`, `desktop.png`, `mobile.png`, `logo.png`

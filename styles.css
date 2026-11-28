@@ -1450,6 +1450,6 @@ body.nav-locked { position: fixed; left: 0; right: 0; overflow: hidden; }
 .legal p + p { margin-top: var(--s-4); }
 .legal ul { margin: var(--s-4) 0 0; padding-left: 1.2em; }
 .legal li + li { margin-top: var(--s-2); }
-.legal a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.legal a:not(.btn) { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.legal ul + p { margin-top: var(--s-4); }
 .legal .back-link { display: inline-block; margin-top: var(--s-10); }
-.legal .check { color: #f5c04a; font-weight: 600; }
