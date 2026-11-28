@@ -421,12 +421,12 @@
   var launchTermInput = document.getElementById('f-launch-term');
   var launchCapacityInput = document.getElementById('f-launch-capacity');
 
-  var LAUNCH_VALUE = 'Launch Offer — First 10 Businesses — £0 setup / £29 per month / 6-month minimum';
+  var LAUNCH_VALUE = 'Launch Offer — First 3 Businesses — £0 setup / £29 per month / 6-month minimum';
   var DEFAULT_SUBMIT_LABEL = submitLabelEl ? submitLabelEl.textContent : '';
   var LAUNCH_SUBMIT_LABEL = 'Claim My Launch Space';
-  var LAUNCH_PREFILL = 'Hi, I’m interested in the First 10 Launch Offer with £0 website setup and £29 per month for hosting and ongoing support. I understand that this is for a standard business website with a minimum six-month term, and that custom booking systems, online ordering, e-commerce and advanced features are quoted separately. My business is: ';
+  var LAUNCH_PREFILL = 'Hi, I’m interested in the First 3 Launch Offer with £0 website setup and £29 per month for hosting and ongoing support. I understand that this is for a standard business website with a minimum six-month term, and that custom booking systems, online ordering, e-commerce and advanced features are quoted separately. My business is: ';
   var LAUNCH_MIN_TERM = '6 months';
-  var LAUNCH_CAPACITY = 'First 10 businesses';
+  var LAUNCH_CAPACITY = 'First 3 businesses';
 
   function syncLaunchOfferUI() {
     if (!enquirySelect) return;
