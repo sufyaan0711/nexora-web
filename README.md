@@ -23,7 +23,6 @@ Any other static server (e.g. `npx serve`, VS Code Live Server) works equally we
 - `favicon.svg` — browser tab icon
 - `assets/portfolio/ember-house/` — Ember House, a concept demo (not a real restaurant): `hero.mp4`, `desktop.png`, `mobile.png`
 - `assets/portfolio/bobbys/` — Bobby's Hair Salon, a real client project launching soon: `hero.mp4`, `desktop.png`, `mobile.png`, `logo.png`
-- `uploads/`, `_ds/` — legacy asset library / design-system metadata from earlier site-builder tooling (not referenced by the live page)
 
 ## Portfolio videos
 
