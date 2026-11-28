@@ -1,6 +1,6 @@
 # Nexora Web
 
-Nexora Web's marketing site — a premium, static HTML/CSS/JS agency website. It showcases two live client projects (Ember House, Bobby's Hair Salon), presents Nexora's services and pricing, and drives visitors to request a free homepage demo.
+Nexora Web's marketing site — a premium, static HTML/CSS/JS agency website. It showcases two portfolio projects — Ember House (a concept demo, not a real restaurant) and Bobby's Hair Salon (a real client project, launching soon on its own domain) — presents Nexora's services and pricing, and drives visitors to request a free homepage demo.
 
 ## Running locally
 
@@ -19,14 +19,15 @@ Any other static server (e.g. `npx serve`, VS Code Live Server) works equally we
 - `index.html` — page markup
 - `styles.css` — all styling (design tokens live at the top of the file)
 - `script.js` — mobile navigation overlay, scroll effects, portfolio video playback, FAQ accordion, form validation/submit
+- `privacy.html`, `terms.html` — Privacy Policy and Terms pages, linked from the footer (items marked [CHECK] still need review)
 - `favicon.svg` — browser tab icon
-- `assets/portfolio/ember-house/` — flagship project: `hero.mp4`, `desktop.png`, `mobile.png`
-- `assets/portfolio/bobbys/` — second project: `hero.mp4`, `desktop.png`, `mobile.png`, `logo.png`
+- `assets/portfolio/ember-house/` — Ember House, a concept demo (not a real restaurant): `hero.mp4`, `desktop.png`, `mobile.png`
+- `assets/portfolio/bobbys/` — Bobby's Hair Salon, a real client project launching soon: `hero.mp4`, `desktop.png`, `mobile.png`, `logo.png`
 - `uploads/`, `_ds/` — legacy asset library / design-system metadata from earlier site-builder tooling (not referenced by the live page)
 
 ## Portfolio videos
 
-Both showcase videos are actual screen recordings of the real live sites (Ember House and Bobby's Hair Salon), so no separate UI needs to be recreated over them — they already show the real nav, headline and buttons. They:
+Both showcase videos are screen recordings of the actual sites — the Ember House concept demo and the Bobby's Hair Salon client site (on a preview URL until it launches on its own domain) — so no separate UI needs to be recreated over them — they already show the real nav, headline and buttons. They:
 
 - autoplay muted, loop, and play inline (no controls, no audio)
 - use a poster image as an instant-loading fallback if autoplay is blocked

@@ -280,6 +280,14 @@
   var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   var phoneRe = /^[0-9 +()\-]{7,}$/;
 
+  function showSuccess(show) {
+    if (!success) return;
+    success.hidden = !show;
+    success.classList.toggle('is-visible', show);
+  }
+  // Never show the success message on page load — only after a successful submit.
+  showSuccess(false);
+
   function getField(input) { return input.closest('.field'); }
 
   function validateField(input) {
@@ -323,7 +331,7 @@
       });
 
       if (!allValid) {
-        success.classList.remove('is-visible');
+        showSuccess(false);
         if (firstInvalid) firstInvalid.focus();
         return;
       }
@@ -335,6 +343,7 @@
       var submitBtn = form.querySelector('button[type="submit"]');
       var originalLabel = submitBtn ? submitBtn.innerHTML : '';
       if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending…'; }
+      showSuccess(false);
 
       fetch(form.action, {
         method: 'POST',
@@ -343,7 +352,7 @@
       })
         .then(function (res) {
           if (res.ok) {
-            success.classList.add('is-visible');
+            showSuccess(true);
             form.reset();
           } else {
             return res.json().then(function (data) {
@@ -353,7 +362,7 @@
           }
         })
         .catch(function (err) {
-          success.classList.remove('is-visible');
+          showSuccess(false);
           alert(err.message || 'Could not send your request. Please try again or message us on WhatsApp.');
         })
         .finally(function () {

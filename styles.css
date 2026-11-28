@@ -1186,6 +1186,7 @@ body.nav-locked { position: fixed; left: 0; right: 0; overflow: hidden; }
 .form-divider { border: 0; border-top: 1px solid var(--border); margin: var(--s-8) 0; }
 .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin-top: var(--s-8); }
 .form-actions .btn--primary { flex: 1; min-width: 240px; }
+.contact-founder { margin-top: var(--s-5); font-size: 1rem; color: var(--ink-soft); }
 .form-consent { font-size: 0.8rem; color: var(--muted-dim); margin-top: var(--s-5); }
 
 .form-success {
@@ -1201,6 +1202,7 @@ body.nav-locked { position: fixed; left: 0; right: 0; overflow: hidden; }
   font-size: 0.95rem;
 }
 .form-success.is-visible { display: flex; }
+.form-success[hidden] { display: none; }
 .form-success svg { width: 22px; height: 22px; color: var(--green); flex: none; }
 
 /* ------------------------------------------------------------
@@ -1435,3 +1437,19 @@ body.nav-locked { position: fixed; left: 0; right: 0; overflow: hidden; }
   }
   .announcement__cta:hover { background: var(--green-bright); color: var(--green-ink); }
 }
+
+/* ------------------------------------------------------------
+   LEGAL PAGES (privacy.html, terms.html)
+   ------------------------------------------------------------ */
+.legal { max-width: 760px; }
+.legal h1 { margin-top: var(--s-5); font-size: clamp(2.2rem, 4.4vw, 3.2rem); }
+.legal .lead { margin-top: var(--s-5); }
+.legal__updated { margin-top: var(--s-4); font-size: 0.85rem; color: var(--muted-dim); }
+.legal h2 { font-size: clamp(1.3rem, 2vw, 1.6rem); margin: var(--s-10) 0 var(--s-4); }
+.legal p, .legal li { color: var(--ink-soft); }
+.legal p + p { margin-top: var(--s-4); }
+.legal ul { margin: var(--s-4) 0 0; padding-left: 1.2em; }
+.legal li + li { margin-top: var(--s-2); }
+.legal a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.legal .back-link { display: inline-block; margin-top: var(--s-10); }
+.legal .check { color: #f5c04a; font-weight: 600; }
