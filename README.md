@@ -22,7 +22,7 @@ Any other static server (e.g. `npx serve`, VS Code Live Server) works equally we
 - `privacy.html`, `terms.html` — Privacy Policy and Terms pages, linked from the footer
 - `favicon.svg` — browser tab icon
 - `assets/portfolio/ember-house/` — Ember House, a concept demo (not a real restaurant): `hero.mp4`, `desktop.png`, `mobile.png`
-- `assets/portfolio/bobbys/` — Bobby's Hair Salon, a real client project launching soon: `hero.mp4`, `desktop.png`, `mobile.png`, `logo.png` (original), `logo-wide.png` (cropped version shown on the page)
+- `assets/portfolio/bobbys/` — Bobby's Hair Salon, a real client project launching soon: `hero.mp4`, `desktop.png`, `mobile.png`, `logo.png` (not currently shown on the page)
 
 ## Portfolio videos
 

@@ -751,7 +751,6 @@ body.nav-locked { position: fixed; left: 0; right: 0; overflow: hidden; }
 .project__copy { max-width: 480px; }
 .project--secondary .project__copy { max-width: 460px; }
 
-.project__logo { width: auto; height: 64px; aspect-ratio: 2 / 1; object-fit: contain; border-radius: var(--r-sm); background: #000; margin-bottom: var(--s-4); }
 
 .project__category { margin-bottom: var(--s-4); color: var(--ember); background: var(--ember-soft); border-color: var(--ember-line); }
 .project__category--red { color: var(--bobbys); background: var(--bobbys-soft); border-color: var(--bobbys-line); }
