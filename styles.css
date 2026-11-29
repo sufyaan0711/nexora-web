@@ -572,7 +572,7 @@ body.nav-locked { position: fixed; left: 0; right: 0; overflow: hidden; }
 .hero__launch-line { margin-top: 10px; font-size: 0.86rem; color: var(--muted); }
 
 /* trust row */
-.trust { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); margin-top: var(--s-10); }
+.trust { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); margin-top: var(--s-10); padding-left: 0; }
 .trust li { display: flex; align-items: center; gap: 8px; list-style: none; font-size: 0.9rem; color: var(--ink-soft); }
 .trust svg { width: 16px; height: 16px; color: var(--green); flex: none; }
 .trust ul { display: contents; }
@@ -750,7 +750,7 @@ body.nav-locked { position: fixed; left: 0; right: 0; overflow: hidden; }
 .project__copy { max-width: 480px; }
 .project--secondary .project__copy { max-width: 460px; }
 
-.project__logo { width: 40px; height: 40px; object-fit: contain; border-radius: var(--r-sm); background: #000; margin-bottom: var(--s-4); }
+.project__logo { width: auto; height: 64px; aspect-ratio: 2 / 1; object-fit: contain; border-radius: var(--r-sm); background: #000; margin-bottom: var(--s-4); }
 
 .project__category { margin-bottom: var(--s-4); color: var(--ember); background: var(--ember-soft); border-color: var(--ember-line); }
 .project__category--red { color: var(--bobbys); background: var(--bobbys-soft); border-color: var(--bobbys-line); }
@@ -1486,3 +1486,47 @@ body.nav-locked { position: fixed; left: 0; right: 0; overflow: hidden; }
 .legal a:not(.btn) { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
 .legal ul + p { margin-top: var(--s-4); }
 .legal .back-link { display: inline-block; margin-top: var(--s-10); }
+
+/* ---- Mobile polish (homepage) ---- */
+@media (max-width: 768px) {
+  /* Hero mock-up: "Concept demo" sits above the browser instead of
+     over the address bar (same treatment as the portfolio cards). */
+  .hero .mock__label--live {
+    position: static;
+    display: inline-flex;
+    margin-bottom: var(--s-3);
+  }
+  /* "Mobile friendly" moves just below the phone, on one line, so it
+     no longer covers the phone screen. */
+  .hero .mock { margin-bottom: 44px; }
+  .hero .mock__label--mobile {
+    top: calc(100% + 6px);
+    bottom: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    padding: 6px 11px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 680px) {
+  /* How it works: step number beside its tag + heading. */
+  .steps { row-gap: 32px; }
+  .step {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    column-gap: 14px;
+    align-items: center;
+  }
+  .step__num {
+    grid-row: 1 / span 2;
+    width: 48px; height: 48px;
+    font-size: 1rem;
+    margin-bottom: 0;
+    box-shadow: none;
+  }
+  .step__tag { grid-column: 2; align-self: end; }
+  .step h4 { grid-column: 2; align-self: start; margin-bottom: 0; }
+  .step p { grid-column: 1 / -1; margin-top: var(--s-3); }
+}
