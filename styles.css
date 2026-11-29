@@ -21,8 +21,41 @@
    ============================================================ */
 
 /* Fonts: Sora (geometric headings) + Inter (body/UI) — close to
-   the original Nexora look. */
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+   the original Nexora look. Self-hosted from assets/fonts/ (variable
+   fonts, same files Google Fonts serves; both SIL Open Font License)
+   so no visitor data is sent to Google. Latin + Latin Extended only. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('assets/fonts/inter-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('assets/fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url('assets/fonts/sora-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url('assets/fonts/sora-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 /* ------------------------------------------------------------
    1. DESIGN TOKENS — change brand values in one place
@@ -539,7 +572,7 @@ body.nav-locked { position: fixed; left: 0; right: 0; overflow: hidden; }
 .hero__launch-line { margin-top: 10px; font-size: 0.86rem; color: var(--muted); }
 
 /* trust row */
-.trust { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); margin-top: var(--s-10); }
+.trust { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); margin-top: var(--s-10); padding-left: 0; }
 .trust li { display: flex; align-items: center; gap: 8px; list-style: none; font-size: 0.9rem; color: var(--ink-soft); }
 .trust svg { width: 16px; height: 16px; color: var(--green); flex: none; }
 .trust ul { display: contents; }
@@ -642,7 +675,8 @@ body.nav-locked { position: fixed; left: 0; right: 0; overflow: hidden; }
   z-index: 3;
 }
 .mock__label::before { content:""; width:7px; height:7px; border-radius:50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
-.mock__label--live { top: 14px; left: -14px; }
+/* Sits just above the browser mock-up (not over the address bar) */
+.mock__label--live { position: static; margin-bottom: var(--s-3); }
 .mock__label--mobile { bottom: 8%; left: -4%; }
 
 /* Entrance micro-interaction: mock-ups fade/rise with a touch of scale */
@@ -717,7 +751,6 @@ body.nav-locked { position: fixed; left: 0; right: 0; overflow: hidden; }
 .project__copy { max-width: 480px; }
 .project--secondary .project__copy { max-width: 460px; }
 
-.project__logo { width: 40px; height: 40px; object-fit: contain; border-radius: var(--r-sm); background: #000; margin-bottom: var(--s-4); }
 
 .project__category { margin-bottom: var(--s-4); color: var(--ember); background: var(--ember-soft); border-color: var(--ember-line); }
 .project__category--red { color: var(--bobbys); background: var(--bobbys-soft); border-color: var(--bobbys-line); }
@@ -875,7 +908,7 @@ body.nav-locked { position: fixed; left: 0; right: 0; overflow: hidden; }
 .step__tag { font-size: 0.72rem; color: var(--green); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
 
 /* ------------------------------------------------------------
-   9b. LAUNCH OFFER — limited introductory offer, first 10 businesses.
+   9b. LAUNCH OFFER — limited introductory offer, first 3 businesses.
    A single premium panel: near-black background, green border and
    controlled glow, clear £0 / £29 hierarchy. Sits before normal
    pricing, which is unaffected.
@@ -1186,6 +1219,7 @@ body.nav-locked { position: fixed; left: 0; right: 0; overflow: hidden; }
 .form-divider { border: 0; border-top: 1px solid var(--border); margin: var(--s-8) 0; }
 .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin-top: var(--s-8); }
 .form-actions .btn--primary { flex: 1; min-width: 240px; }
+.contact-founder { margin-top: var(--s-5); font-size: 1rem; color: var(--ink-soft); }
 .form-consent { font-size: 0.8rem; color: var(--muted-dim); margin-top: var(--s-5); }
 
 .form-success {
@@ -1201,6 +1235,7 @@ body.nav-locked { position: fixed; left: 0; right: 0; overflow: hidden; }
   font-size: 0.95rem;
 }
 .form-success.is-visible { display: flex; }
+.form-success[hidden] { display: none; }
 .form-success svg { width: 22px; height: 22px; color: var(--green); flex: none; }
 
 /* ------------------------------------------------------------
@@ -1353,7 +1388,6 @@ body.nav-locked { position: fixed; left: 0; right: 0; overflow: hidden; }
   .hero__actions .btn, .form-actions .btn--primary { width: 100%; }
   .hero__actions { gap: 10px; }
   .phone { width: 36%; right: 2%; bottom: -6%; }
-  .mock__label--live { left: 0; }
   .footer__top { grid-template-columns: 1fr; }
   .footer__bottom { flex-direction: column; align-items: flex-start; }
   .project__tags { gap: 8px; }
@@ -1373,17 +1407,6 @@ body.nav-locked { position: fixed; left: 0; right: 0; overflow: hidden; }
   .project__visual .phone { display: none; }
 }
 
-/* ---- Browser URL bar: keep the address text on one straight line
-   at every width, with the "Live project" badge moved out of its
-   way on mobile so it can never cover it. Scoped to the portfolio
-   cards only — the hero mock-up is unaffected. ---- */
-@media (max-width: 768px) {
-  .project__visual .mock__label--live {
-    position: static;
-    display: inline-flex;
-    margin-bottom: var(--s-3);
-  }
-}
 
 /* ---- Announcement bar: compact single-card mobile layout. Desktop
    (>768px) keeps the original centred single-row appearance via the
@@ -1434,4 +1457,57 @@ body.nav-locked { position: fixed; left: 0; right: 0; overflow: hidden; }
     color: var(--green-ink);
   }
   .announcement__cta:hover { background: var(--green-bright); color: var(--green-ink); }
+}
+
+/* ------------------------------------------------------------
+   LEGAL PAGES (privacy.html, terms.html)
+   ------------------------------------------------------------ */
+.legal { max-width: 760px; }
+.legal h1 { margin-top: var(--s-5); font-size: clamp(2.2rem, 4.4vw, 3.2rem); }
+.legal .lead { margin-top: var(--s-5); }
+.legal__updated { margin-top: var(--s-4); font-size: 0.85rem; color: var(--muted-dim); }
+.legal h2 { font-size: clamp(1.3rem, 2vw, 1.6rem); margin: var(--s-10) 0 var(--s-4); }
+.legal p, .legal li { color: var(--ink-soft); }
+.legal p + p { margin-top: var(--s-4); }
+.legal ul { margin: var(--s-4) 0 0; padding-left: 1.2em; }
+.legal li + li { margin-top: var(--s-2); }
+.legal a:not(.btn) { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.legal ul + p { margin-top: var(--s-4); }
+.legal .back-link { display: inline-block; margin-top: var(--s-10); }
+
+/* ---- Mobile polish (homepage) ---- */
+@media (max-width: 768px) {
+  /* "Mobile friendly" moves just below the phone, on one line, so it
+     no longer covers the phone screen. */
+  .hero .mock { margin-bottom: 44px; }
+  .hero .mock__label--mobile {
+    top: calc(100% + 6px);
+    bottom: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    padding: 6px 11px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 680px) {
+  /* How it works: step number beside its tag + heading. */
+  .steps { row-gap: 32px; }
+  .step {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    column-gap: 14px;
+    align-items: center;
+  }
+  .step__num {
+    grid-row: 1 / span 2;
+    width: 48px; height: 48px;
+    font-size: 1rem;
+    margin-bottom: 0;
+    box-shadow: none;
+  }
+  .step__tag { grid-column: 2; align-self: end; }
+  .step h4 { grid-column: 2; align-self: start; margin-bottom: 0; }
+  .step p { grid-column: 1 / -1; margin-top: var(--s-3); }
 }

@@ -280,6 +280,14 @@
   var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   var phoneRe = /^[0-9 +()\-]{7,}$/;
 
+  function showSuccess(show) {
+    if (!success) return;
+    success.hidden = !show;
+    success.classList.toggle('is-visible', show);
+  }
+  // Never show the success message on page load — only after a successful submit.
+  showSuccess(false);
+
   function getField(input) { return input.closest('.field'); }
 
   function validateField(input) {
@@ -323,7 +331,7 @@
       });
 
       if (!allValid) {
-        success.classList.remove('is-visible');
+        showSuccess(false);
         if (firstInvalid) firstInvalid.focus();
         return;
       }
@@ -335,6 +343,7 @@
       var submitBtn = form.querySelector('button[type="submit"]');
       var originalLabel = submitBtn ? submitBtn.innerHTML : '';
       if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending…'; }
+      showSuccess(false);
 
       fetch(form.action, {
         method: 'POST',
@@ -343,7 +352,7 @@
       })
         .then(function (res) {
           if (res.ok) {
-            success.classList.add('is-visible');
+            showSuccess(true);
             form.reset();
           } else {
             return res.json().then(function (data) {
@@ -353,7 +362,7 @@
           }
         })
         .catch(function (err) {
-          success.classList.remove('is-visible');
+          showSuccess(false);
           alert(err.message || 'Could not send your request. Please try again or message us on WhatsApp.');
         })
         .finally(function () {
@@ -412,12 +421,12 @@
   var launchTermInput = document.getElementById('f-launch-term');
   var launchCapacityInput = document.getElementById('f-launch-capacity');
 
-  var LAUNCH_VALUE = 'Launch Offer — First 10 Businesses — £0 setup / £29 per month / 6-month minimum';
+  var LAUNCH_VALUE = 'Launch Offer — First 3 Businesses — £0 setup / £29 per month / 6-month minimum';
   var DEFAULT_SUBMIT_LABEL = submitLabelEl ? submitLabelEl.textContent : '';
   var LAUNCH_SUBMIT_LABEL = 'Claim My Launch Space';
-  var LAUNCH_PREFILL = 'Hi, I’m interested in the First 10 Launch Offer with £0 website setup and £29 per month for hosting and ongoing support. I understand that this is for a standard business website with a minimum six-month term, and that custom booking systems, online ordering, e-commerce and advanced features are quoted separately. My business is: ';
+  var LAUNCH_PREFILL = 'Hi, I’m interested in the First 3 Launch Offer with £0 website setup and £29 per month for hosting and ongoing support. I understand that this is for a standard business website with a minimum six-month term, and that custom booking systems, online ordering, e-commerce and advanced features are quoted separately. My business is: ';
   var LAUNCH_MIN_TERM = '6 months';
-  var LAUNCH_CAPACITY = 'First 10 businesses';
+  var LAUNCH_CAPACITY = 'First 3 businesses';
 
   function syncLaunchOfferUI() {
     if (!enquirySelect) return;
